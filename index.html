@@ -1,0 +1,92 @@
+<!--
+  A simple React-based dashboard for visualising stock data.  This page
+  contains a basic form for entering a stock symbol and date range and
+  four chart placeholders that will be populated with candlestick, MACD,
+  RSI and predicted price information.  The charts are rendered using
+  Plotly.js and React, which are loaded from public CDNs.  The
+  accompanying JavaScript logic lives in app.js.
+-->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stock Analysis Dashboard</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 20px;
+        background-color: #f9f9f9;
+      }
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .form-group {
+        margin-bottom: 12px;
+      }
+      label {
+        display: block;
+        margin-bottom: 4px;
+        font-weight: bold;
+      }
+      input[type="text"],
+      input[type="date"] {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+      }
+      button {
+        background-color: #007bff;
+        border: none;
+        color: white;
+        padding: 10px 20px;
+        text-align: center;
+        text-decoration: none;
+        display: inline-block;
+        font-size: 16px;
+        margin-top: 10px;
+        cursor: pointer;
+        border-radius: 4px;
+      }
+      button:disabled {
+        background-color: #aaa;
+        cursor: not-allowed;
+      }
+      .chart-container {
+        margin-top: 30px;
+      }
+      h1 {
+        margin-bottom: 20px;
+      }
+      h2 {
+        margin-top: 40px;
+        margin-bottom: 12px;
+      }
+      .error {
+        color: red;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- React will mount the application into this root element -->
+    <div id="root"></div>
+    <!-- React and ReactDOM from CDN -->
+    <script
+      src="https://unpkg.com/react@17/umd/react.production.min.js"
+      crossorigin
+    ></script>
+    <script
+      src="https://unpkg.com/react-dom@17/umd/react-dom.production.min.js"
+      crossorigin
+    ></script>
+    <!-- Plotly library from CDN for chart rendering -->
+    <script src="https://cdn.plot.ly/plotly-2.26.0.min.js"></script>
+    <!-- Application logic -->
+    <script type="text/javascript" src="app.js"></script>
+  </body>
+</html>
